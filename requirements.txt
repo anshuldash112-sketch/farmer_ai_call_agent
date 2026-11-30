@@ -1,5 +1,0 @@
-# Optional dependencies (farmer_call_agent.py works without any of these!)
-SpeechRecognition==3.10.4
-pyttsx3==2.98
-flask==3.0.3
-twilio==9.3.7
