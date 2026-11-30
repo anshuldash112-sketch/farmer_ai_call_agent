@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kisan Sahayak AI Call Agent — Web Application</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero-bar">
+      <div class="hero-left">
+        <div class="brand-badge">100% PYTHON + FLASK WEB PROTOTYPE</div>
+        <h1>🌾 Kisan Sahayak AI Call Agent</h1>
+        <p>Toll-Free Helpline: <strong>1800-180-FARM</strong> • No Smartphone, App, or Internet Required for the Farmer</p>
+      </div>
+      <div class="hero-actions">
+        <button id="ttsToggle" class="pill-btn active" onclick="toggleTTS()">🔊 AI Voice Audio: ON</button>
+        <span class="pill-tag">English • हिन्दी • ଓଡ଼ିଆ</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Left Column: Feature Phone & IVR Keypad Simulator -->
+      <section class="card phone-panel">
+        <div class="panel-header">
+          <h2>📞 Feature Phone &amp; IVR Keypad</h2>
+          <span id="callStatus" class="status-badge ready">READY TO DIAL</span>
+        </div>
+
+        <!-- Step 1: Dial Screen -->
+        <div id="stepDial" class="step-view">
+          <div class="field-group">
+            <label for="phoneInput">Farmer Mobile Number</label>
+            <input type="text" id="phoneInput" value="+91-9876543210" placeholder="+91-9876543210" />
+          </div>
+
+          <div class="field-group">
+            <label for="langSelect">Select Language / भाषा चुनें / ଭାଷା ବାଛନ୍ତୁ</label>
+            <select id="langSelect">
+              <option value="1">[1] English</option>
+              <option value="2">[2] Hindi (हिंदी)</option>
+              <option value="3">[3] Odia (ଓଡ଼ିଆ)</option>
+            </select>
+          </div>
+
+          <button class="btn btn-green" onclick="startCall()">📞 Dial 1800-180-FARM</button>
+        </div>
+
+        <!-- Step 2: Location & Consent Check -->
+        <div id="stepConsent" class="step-view hidden">
+          <div class="consent-box">
+            <strong>🔒 Privacy &amp; Location Consent</strong>
+            <p>Confirm farmer consent to personalize schemes, mandi prices, and IMD weather advisories.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="locationInput">Farmer District / City</label>
+            <input type="text" id="locationInput" value="Bhubaneswar" placeholder="e.g., Bhubaneswar, Angul" />
+          </div>
+
+          <div class="btn-pair">
+            <button class="btn btn-green" onclick="submitConsent(true)">✅ Yes, Consent</button>
+            <button class="btn btn-red" onclick="submitConsent(false)">❌ Decline</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Active IVR Menu & Voice/Text Query -->
+        <div id="stepActive" class="step-view hidden">
+          <div class="meta-strip">
+            <span>📍 District: <strong id="activeLoc">Bhubaneswar</strong></span>
+            <span>🌐 Lang: <strong id="activeLang">English</strong></span>
+          </div>
+
+          <label>IVR Keypad Options (Press 0–5)</label>
+          <div id="ivrKeypad" class="keypad-grid"></div>
+
+          <div class="field-group query-box">
+            <label for="queryInput">Or Speak / Type Natural Farmer Query</label>
+            <div class="input-row">
+              <input type="text" id="queryInput" placeholder="e.g., PM-KISAN status, paddy price, soil rain..." onkeydown="if(event.key==='Enter') sendFreeQuery()" />
+              <button id="micBtn" class="btn btn-blue" title="Browser Voice Input" onclick="startVoiceRecognition()">🎤</button>
+              <button class="btn btn-green" onclick="sendFreeQuery()">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Call Ended -->
+        <div id="stepEnded" class="step-view hidden">
+          <div class="ended-card">
+            <h3>📴 Call Disconnected</h3>
+            <p>All session logs and post-call SMS records have been saved.</p>
+            <button class="btn btn-green" onclick="resetDemo()">🔄 Start New Farmer Call</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Live Call Transcript & Post-Call SMS Gateway -->
+      <section class="card transcript-panel">
+        <div class="panel-header">
+          <h2>💬 Live AI Call Transcript &amp; SMS Gateway</h2>
+          <button class="clear-btn" onclick="clearLogs()">Clear Screen</button>
+        </div>
+
+        <div id="chatStream" class="chat-stream">
+          <div class="msg system">
+            <span class="msg-meta">SYSTEM READY</span>
+            <p>Click <strong>Dial 1800-180-FARM</strong> on the left keypad simulator to start a multilingual farmer helpline call.</p>
+          </div>
+        </div>
+
+        <div id="smsDrawer" class="sms-drawer hidden">
+          <div class="sms-header">📩 POST-CALL SMS DELIVERED TO FARMER'S PHONE</div>
+          <pre id="smsContent"></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
